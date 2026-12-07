@@ -16,8 +16,8 @@
 
 # =[ VARIABLES ]==============================================================================================
 BSL_PRINT_URL="https://raw.githubusercontent.com/alterGNU/BashScriptLib/de0ac58c164291a9ac77cbaba293123089c672a5/src/print.sh"
-LEN=100                 # Terminal line maximum len
-TEST_COUNT=0            # Test counter
+LEN=100                         # Terminal line maximum len
+TEST_COUNT=0                    # Test counter
 # -[ Colors ]-------------------------------------------------------------------------------------------------
 E="\033[0m"             # END color balise
 N0="\033[0;30m"         # START BLACK
@@ -67,18 +67,28 @@ print_conclusion "Without Options and Arguments 'shopt' displays a list of all s
 print_last -c b
 
 # -[ shopt -p ]-----------------------------------------------------------------------------------------------
-print_test_title "With -p options"
+print_test_title "-p option"
 print_cmd_and_first_five_returns "shopt -p"
-print_conclusion "With -p options displays a list of all settable options:" "  -s :set = enable" "  -u :unset = desable"
+print_conclusion "-p->displays a list of all settable options:" "  -s :set = enable" "  -u :unset = desable"
 print_last -c b
 
 # -[ nullglob ]-----------------------------------------------------------------------------------------------
 print_test_title "nullglob option"
 echol -c b "${R0}$>${V0}emptylst${E}=(${HOME}/*.notanexistingextension)"
+shopt -u nullglob && echol -c b "${G0}shopt -u nullglob${E}"
 emptylst=(${HOME}/*.notanexistingextension)
 echol -c b "${GU}Without nullglob option emptylist${E}='${G0}${emptylst[@]}${E}'"
-shopt -s nullglob    # Enable nullglob option -> changes how bash handles unmatched filename patterns (globs)
+shopt -s nullglob && echol -c b "${G0}shopt -s nullglob${E}"
 emptylst=(${HOME}/*.notanexistingextension)
 echol -c b "${GU}With nullglob option emptylist${E}='${G0}${emptylst[@]}${E}'"
 print_conclusion "nullglob->Remove filename expansion patterns which match no files (expand to nothing)"
+print_last -c b
+
+# -[ xpg_echo ]-----------------------------------------------------------------------------------------------
+print_test_title "xpg_echo option"
+shopt -u xpg_echo && echol -c b "${G0}shopt -u xpg_echo${E}"
+echo "  \t${R0}text in red${E}\n\t${M0}new line in brown${E}"
+shopt -s xpg_echo && echol -c b "${G0}shopt -s xpg_echo${E}"
+echo "  \t${R0}text in red${E}\n\t${M0}new line in brown${E}"
+print_conclusion "xpg_echo->Echo calls expand backslash-escape sequences -> act like 'echo -e' option"
 print_last -c b
