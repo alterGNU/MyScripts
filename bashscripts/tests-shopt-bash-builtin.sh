@@ -92,3 +92,12 @@ shopt -s xpg_echo && echol -c b "${G0}shopt -s xpg_echo${E}"
 echo "  \t${R0}text in red${E}\n\t${M0}new line in brown${E}"
 print_conclusion "xpg_echo->Echo calls expand backslash-escape sequences -> act like 'echo -e' option"
 print_last -c b
+
+# -[ dotglog ]------------------------------------------------------------------------------------------------
+print_test_title "dotlog option"
+shopt -u dotglob && echol -c b "${GU}shopt -u dotglob${E}"
+for file in ${HOME}/*;do echol -c b "${G0}Processing ${file}${E}";done
+shopt -s dotglob && echol -c b "${GU}shopt -s dotglob${E}"
+for file in ${HOME}/*;do echol -c b "${G0}Processing ${file}${E}";done
+print_conclusion "dotlog->Add dotfiles (hidden files) in filename expansion."
+print_last -c b
